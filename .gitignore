@@ -23,4 +23,5 @@ dist-ssr
 *.sln
 *.sw?
 public/models/*.glb
+public/environments/*.glb
 public/*.mp4

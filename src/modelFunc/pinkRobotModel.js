@@ -45,7 +45,7 @@ for (const [key, value] of Object.entries(name_to_index)) {
 export function updateLandmarks_pinkRobot(results, skeleton, camera_world) {
   // console.log("pink robot result",results);
   if (!results) return;
-  console.log("pink robot skeleton", skeleton);
+  // console.log("pink robot skeleton", skeleton);
   if (!skeleton) {
     console.warn("Skeleton is null or undefined");
     return;

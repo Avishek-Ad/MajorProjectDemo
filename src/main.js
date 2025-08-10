@@ -1,20 +1,50 @@
 // /src/main.js
+import { video } from "./ui_script.js";
 import { startTracking } from "./videoProcessor.js";
-import { updateLandmarks, scene } from "./threeScene.js";
+import {
+  updateLandmarks,
+  scene,
+  groundHelper,
+  axesHelper,
+} from "./threeScene.js";
 import { loadModelAndGetBones } from "./loadModel.js";
+import { loadEnvironment } from "./loadEnvironment.js";
+
+// Select controls checkboxes
+const toggleModelWireframe = document.getElementById("toggleModelWireframe");
+const toggleGroundWireframe = document.getElementById("toggleGroundWireframe");
+const toggle3dGuidelines = document.getElementById("toggle3dGuidelines");
 
 let currentModel = null;
 let skeleton = null;
 let skeletonHelper = null;
 let selectedModel = null;
 
+let currentEnvironment = null;
+let selectedEnvironment = null;
+
 // Start MediaPipe or any hand tracking
+await video.play();
 startTracking((results) => {
   updateLandmarks(results, skeleton, selectedModel); // optional: pass skeleton if needed
 });
 
 // Call this to set up the click listeners on model buttons
 setupModelSelection();
+setupEnvironmentSelection();
+
+toggleModelWireframe.addEventListener("change", (e) => {
+  setModelWireframe(e.target.checked);
+  console.log("Model wireframe:", e.target.checked);
+});
+
+toggleGroundWireframe.addEventListener("change", (e) => {
+  setGroundWireframe(e.target.checked);
+});
+
+toggle3dGuidelines.addEventListener("change", (e) => {
+  set3dGuidelinesVisible(e.target.checked);
+});
 
 function setupModelSelection() {
   const modelOptions = document.querySelectorAll(".model-option");
@@ -57,4 +87,53 @@ function setupModelSelection() {
       }
     });
   });
+}
+
+function setupEnvironmentSelection() {
+  const modelOptions = document.querySelectorAll(".environment-option");
+
+  modelOptions.forEach((el) => {
+    el.addEventListener("click", async () => {
+      // UI highlight
+
+      modelOptions.forEach((item) => item.classList.remove("active"));
+      el.classList.add("active");
+
+      selectedEnvironment = el.dataset.env;
+      const environmentUrl = `/environments/${selectedEnvironment}.glb`;
+
+      // Remove the old model from the scene
+      if (currentEnvironment) {
+        console.log("Removing old environment");
+        scene.remove(currentEnvironment);
+      }
+
+      try {
+        const environment = await loadEnvironment(scene, environmentUrl);
+        currentEnvironment = environment;
+      } catch (err) {
+        console.error("Failed to load model:", err);
+      }
+    });
+  });
+}
+
+// Function to toggle wireframe on the model's materials
+function setModelWireframe(enabled) {
+  if (!currentModel) return;
+  if (enabled === true) {
+    scene.add(skeletonHelper);
+  } else {
+    scene.remove(skeletonHelper);
+  }
+}
+
+function setGroundWireframe(enabled) {
+  if (!groundHelper) return;
+  groundHelper.visible = enabled;
+}
+
+function set3dGuidelinesVisible(visible) {
+  if (!axesHelper) return;
+  axesHelper.visible = visible;
 }

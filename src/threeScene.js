@@ -1,6 +1,8 @@
 // /src/threeScene.js
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+
 import { updateLandmarksGeneric } from "./modelFunc/genericModel";
 import { updateLandmarks_boy } from "./modelFunc/boyModel";
 import { updateLandmarks_pinkRobot } from "./modelFunc/pinkRobotModel";
@@ -35,9 +37,10 @@ camera_world.up.set(0, 1, 0);
 camera_world.lookAt(0, 1, 0);
 
 const controls = new OrbitControls(camera, renderer.domElement);
-
-scene.add(new THREE.GridHelper(10, 10));
-scene.add(new THREE.AxesHelper(3));
+export const groundHelper = new THREE.GridHelper(10, 10);
+export const axesHelper = new THREE.AxesHelper(3);
+scene.add(groundHelper);
+scene.add(axesHelper);
 
 const light = new THREE.DirectionalLight(0xffffff, 1);
 light.position.set(5, 10, 7.5);

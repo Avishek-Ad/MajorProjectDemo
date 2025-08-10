@@ -182,7 +182,7 @@
       .model-grid,
       .animation-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(75px, 1fr));
         gap: 1rem;
       }
 
@@ -196,7 +196,7 @@
         align-items: center;
         justify-content: center;
         padding: 1rem;
-        height: 100px;
+        height: 75px;
         user-select: none;
         font-weight: 600;
         font-size: 1rem;
@@ -262,6 +262,64 @@
         color: #00e0ff;
         text-align: center;
       }
+
+      .environment-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(75px, 1fr));
+        gap: 1rem;
+      }
+
+      .environment-option {
+        background: #2c2c2c;
+        border-radius: 12px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        height: 75px;
+        user-select: none;
+        font-weight: 600;
+        font-size: 1rem;
+        color: #ccc;
+        border: 1px solid transparent;
+        transition: all 0.2s ease;
+        text-align: center;
+      }
+
+      .environment-option.active {
+        background: #00d4ff;
+        color: #111;
+        border-color: #00d4ff;
+      }
+
+      .environment-option:hover {
+        background: #3a3a3a;
+        border-color: #00d4ff;
+        color: #00d4ff;
+      }
+
+      #controls > div {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      #controls label {
+        cursor: pointer;
+        font-weight: 500;
+        font-size: 0.95rem;
+        user-select: none;
+      }
+
+      #controls input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: #00d4ff;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
     </style>
   </head>
   <body>
@@ -278,13 +336,13 @@
         <div class="model-option" data-model="alien">👽 Alien</div>
       </div>
 
-      <!-- <h2>Animations</h2>
-      <div class="animation-grid">
-        <div class="animation-option" name="Idle">🛑 Idle</div>
-        <div class="animation-option" name="Walk">🚶 Walk</div>
-        <div class="animation-option" name="Run">🏃 Run</div>
-        <div class="animation-option" name="Jump">🤸 Jump</div>
-      </div> -->
+      <h2>Choose Environment</h2>
+      <div class="environment-grid">
+        <div class="environment-option" data-env="tv_stage">🎥 Studio</div>
+        <div class="environment-option" data-env="elf_scene1">🌌 Elf</div>
+        <div class="environment-option" data-env="stage_scene">🎉 Stage</div>
+        <div class="environment-option" data-env="town_stage">🏙️ City</div>
+      </div>
     </div>
 
     <button id="toggleSidebar">⏴</button>
@@ -293,16 +351,31 @@
     <div id="rightSidebar">
       <h2>Camera & Controls</h2>
 
-      <label for="cameraSelect"
-        >Camera:
-        <select id="cameraSelect"></select>
+      <label>
+        Mode:
+        <select id="modeSelect">
+          <option value="camera">Live Camera</option>
+          <option value="video">Video</option>
+        </select>
       </label>
+
+      <label>
+        Source:
+        <select id="sourceSelect"></select>
+      </label>
+
+      <input
+        type="file"
+        id="uploadVideo"
+        accept="video/*"
+        style="display: none"
+      />
 
       <div id="videoWrapper">
         <!-- <video id="video" autoplay playsinline muted></video> -->
         <video
           id="video"
-          src="./video1.mp4"
+          src="blackBackground.mp4"
           autoplay
           muted
           playsinline
@@ -311,6 +384,38 @@
         ></video>
 
         <canvas id="overlay"></canvas>
+      </div>
+
+      <div id="controls">
+        <label for="toggleModelWireframe">
+          <input
+            type="checkbox"
+            name="toggleModelWireframe"
+            id="toggleModelWireframe"
+            checked
+          />
+          Model Wireframe
+        </label>
+
+        <label for="toggleGroundWireframe">
+          <input
+            type="checkbox"
+            name="toggleGroundWireframe"
+            id="toggleGroundWireframe"
+            checked
+          />
+          Ground Wireframe
+        </label>
+
+        <label for="toggle3dGuidelines">
+          <input
+            type="checkbox"
+            name="toggle3dGuidelines"
+            id="toggle3dGuidelines"
+            checked
+          />
+          3D Guidelines
+        </label>
       </div>
     </div>
 

@@ -196,7 +196,7 @@ export function updateLandmarks_alien(results, skeleton, camera_world) {
 
     boneHips.quaternion.copy(Q_Hips);
     const R_Hips = new THREE.Matrix4().extractRotation(boneHips.matrix);
-    boneHips.position.copy(center_hips.clone().multiplyScalar(100));
+    // boneHips.position.copy(center_hips.clone().multiplyScalar(100));
 
     // neck
     let R_chain_neck = new THREE.Matrix4().identity();
