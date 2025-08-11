@@ -69,6 +69,13 @@ export function updateLandmarks_girl(results, skeleton, camera_world) {
       pose_landmarks_dict
     );
 
+    // Apply a 90° clockwise rotation around X to match model orientation
+    const rotationOffset = new THREE.Matrix4().makeRotationX(-Math.PI / 2);
+
+    for (const key in pos_3d_landmarks) {
+      pos_3d_landmarks[key].applyMatrix4(rotationOffset);
+    }
+
     pose_left_wrist = pos_3d_landmarks["left_wrist"];
     pose_right_wrist = pos_3d_landmarks["right_wrist"];
     // add landmarks for spine
