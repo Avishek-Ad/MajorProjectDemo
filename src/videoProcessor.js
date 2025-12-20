@@ -1,8 +1,9 @@
-import { Pose } from "@mediapipe/pose";
-import { drawConnectors, drawLandmarks } from "@mediapipe/drawing_utils";
-import { POSE_CONNECTIONS } from "@mediapipe/pose";
+import drawingPkg from "@mediapipe/drawing_utils";
+import posePkg from "@mediapipe/pose";
 import { video } from "./ui_script.js";
 
+const { Pose, POSE_CONNECTIONS } = posePkg;
+const { drawConnectors, drawLandmarks } = drawingPkg;
 const canvas = document.getElementById("overlay");
 const ctx = canvas.getContext("2d");
 const offscreen = document.createElement("canvas");

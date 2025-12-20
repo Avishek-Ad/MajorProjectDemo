@@ -1,14 +1,14 @@
 // /src/threeScene.js
 import * as THREE from "three";
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
-import { updateLandmarksGeneric } from "./modelFunc/genericModel";
-import { updateLandmarks_boy } from "./modelFunc/boyModel";
-import { updateLandmarks_pinkRobot } from "./modelFunc/pinkRobotModel";
-import { updateLandmarks_BlueRobot } from "./modelFunc/blueRobotModel";
-import { updateLandmarks_alien } from "./modelFunc/alienModel";
-import { updateLandmarks_girl } from "./modelFunc/girlModel";
+import { updateLandmarksGeneric } from "./modelFunc/genericModel.js";
+import { updateLandmarks_boy } from "./modelFunc/boyModel.js";
+import { updateLandmarks_pinkRobot } from "./modelFunc/pinkRobotModel.js";
+import { updateLandmarks_BlueRobot } from "./modelFunc/blueRobotModel.js";
+import { updateLandmarks_alien } from "./modelFunc/alienModel.js";
+import { updateLandmarks_girl } from "./modelFunc/girlModel.js";
 
 const canvas = document.getElementById("canvas");
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });

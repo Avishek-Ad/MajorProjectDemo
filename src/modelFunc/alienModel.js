@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { computeR, update3dpose, SetRbyCalculatingJoints } from "./modelHelper";
+import { computeR, update3dpose, SetRbyCalculatingJoints } from "./modelHelper.js";
 
 let name_to_index = {
   nose: 0,
