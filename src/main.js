@@ -9,6 +9,7 @@ import {
 } from "./threeScene.js";
 import { loadModelAndGetBones } from "./loadModel.js";
 import { loadEnvironment } from "./loadEnvironment.js";
+import { MotionRecorder } from "./motion_recording.js";
 
 // Select controls checkboxes
 const toggleModelWireframe = document.getElementById("toggleModelWireframe");
@@ -23,10 +24,63 @@ let selectedModel = null;
 let currentEnvironment = null;
 let selectedEnvironment = null;
 
+const recorder = new MotionRecorder();
+let isRecording = false;
+
+let recordInterval = null;
+let secondsElapsed = 0;
+const recordTimerDisplay = document.getElementById("recordTimer");
+const recordStatusText = document.getElementById("recordStatus");
+const recordBtn = document.getElementById("recordBtn");
+
+function formatTime(sec) {
+  const mins = Math.floor(sec / 60).toString().padStart(2, '0');
+  const s = (sec % 60).toString().padStart(2, '0');
+  return `${mins}:${s}`;
+}
+
+recordBtn.addEventListener("click", () => {
+  if (!isRecording) {
+    // START RECORDING
+    isRecording = true;
+    secondsElapsed = 0;
+    recorder.start();
+    
+    // UI Updates
+    recordBtn.classList.add("recording");
+    recordStatusText.textContent = "Stop & Save";
+    recordTimerDisplay.style.display = "inline";
+    recordTimerDisplay.textContent = "00:00";
+
+    // Start Timer Interval
+    recordInterval = setInterval(() => {
+      secondsElapsed++;
+      recordTimerDisplay.textContent = formatTime(secondsElapsed);
+    }, 1000);
+
+  } else {
+    // STOP RECORDING
+    isRecording = false;
+    clearInterval(recordInterval);
+    
+    // UI Reset
+    recordBtn.classList.remove("recording");
+    recordStatusText.textContent = "Record Motion";
+    recordTimerDisplay.style.display = "none";
+
+    const data = recorder.stop();
+    recorder.exportBVH(data, skeleton);
+  }
+});
+
 // Start MediaPipe or any hand tracking
 await video.play();
 startTracking((results) => {
-  updateLandmarks(results, skeleton, selectedModel); // optional: pass skeleton if needed
+  updateLandmarks(results, skeleton, selectedModel);
+
+  if (isRecording && skeleton) {
+    recorder.recordFrame(skeleton);
+  }
 });
 
 // Call this to set up the click listeners on model buttons

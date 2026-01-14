@@ -310,6 +310,84 @@
         cursor: pointer;
         flex-shrink: 0;
       }
+
+      /* Record Button Base State */
+      #recordBtn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 45px;
+        width: 100%;
+        margin-top: 15px;
+        background: #222;
+        color: #fff;
+        border: 2px solid #ff4444;
+        padding: 0.8rem;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      #recordBtn:hover {
+        background: #331111;
+        cursor: pointer;
+      }
+
+      /* The 'Recording' Active State */
+      #recordBtn.recording {
+        background: #ff4444;
+        color: white;
+        border-color: #fff;
+        animation: pulse-red 1.5s infinite;
+        box-shadow: 0 0 15px rgba(255, 68, 68, 0.6);
+      }
+
+      #recordTimer {
+        background: rgba(0, 0, 0, 0.3);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-weight: bold;
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      #recordBtn.recording #recordTimer {
+        border-color: #fff;
+      }
+
+      /* Pulsing animation to signify active capture */
+      @keyframes pulse-red {
+        0% {
+          box-shadow: 0 0 0 0 rgba(255, 68, 68, 0.7);
+        }
+        70% {
+          box-shadow: 0 0 0 15px rgba(255, 68, 68, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(255, 68, 68, 0);
+        }
+      }
+
+      /* Optional: Add a small red dot icon before the text */
+      #recordBtn::before {
+        content: "●";
+        margin-right: 8px;
+        color: #ff4444;
+        font-size: 1.2rem;
+        vertical-align: middle;
+      }
+
+      #recordBtn.recording::before {
+        color: #fff;
+        animation: blink 0.8s infinite;
+      }
+
+      @keyframes blink {
+        50% { opacity: 0; }
+      }
     </style>
   </head>
   <body>
@@ -324,6 +402,7 @@
         <div class="model-option" data-model="boy">🧍 Human-M</div>
         <div class="model-option" data-model="girl">🧍 Human-F</div>
         <div class="model-option" data-model="alien">👽 Alien</div>
+        <div class="model-option" data-model="dummy">Dummy</div>
       </div>
 
       <h2>Choose Environment</h2>
@@ -407,7 +486,16 @@
           3D Guidelines
         </label>
       </div>
+
+      <div id="controls">
+        <button id="recordBtn" style="width: 100%; margin-top: 10px; background: #cc0000;">
+          <span id="recordStatus">Record Motion</span>
+          <span id="recordTimer" style="display: none; margin-left: 10px; font-family: monospace;">00:00</span>
+        </button>
+      </div>
+
     </div>
+
 
     <button id="toggleRightSidebar">⏵</button>
 

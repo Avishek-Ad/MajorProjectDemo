@@ -60,7 +60,8 @@ pose.onResults((results) => {
       radius: 0.5,
     });
   } else {
-    console.warn("No pose landmarks detected in this frame");
+    // console.warn("No pose landmarks detected in this frame");
+    
   }
 
   // Send results externally

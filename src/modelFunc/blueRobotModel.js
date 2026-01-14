@@ -52,7 +52,7 @@ export function updateLandmarks_BlueRobot(results, skeleton, camera_world) {
   }
 
   let R_chain_rightupper, R_chain_leftupper;
-  let pose_left_wrist, pose_right_wrist;
+  // let pose_left_wrist, pose_right_wrist;
 
   if (results.poseLandmarks) {
     // pose
@@ -70,14 +70,14 @@ export function updateLandmarks_BlueRobot(results, skeleton, camera_world) {
     );
 
     // Apply a 90° clockwise rotation around X to match model orientation
-    const rotationOffset = new THREE.Matrix4().makeRotationX(-Math.PI / 2);
+    const rotationOffset = new THREE.Matrix4().makeRotationX(-Math.PI / 1.5);
 
     for (const key in pos_3d_landmarks) {
       pos_3d_landmarks[key].applyMatrix4(rotationOffset);
     }
 
-    pose_left_wrist = pos_3d_landmarks["left_wrist"];
-    pose_right_wrist = pos_3d_landmarks["right_wrist"];
+    // pose_left_wrist = pos_3d_landmarks["left_wrist"];
+    // pose_right_wrist = pos_3d_landmarks["right_wrist"];
     // add landmarks for spine
     const center_hips = new THREE.Vector3()
       .addVectors(pos_3d_landmarks["left_hip"], pos_3d_landmarks["right_hip"])
@@ -219,8 +219,8 @@ export function updateLandmarks_BlueRobot(results, skeleton, camera_world) {
       boneHead,
       R_chain_neck
     );
-    const jointLeftEye = pos_3d_landmarks["left_eye"];
-    const jointRightEye = pos_3d_landmarks["right_eye"];
+    // const jointLeftEye = pos_3d_landmarks["left_eye"];
+    // const jointRightEye = pos_3d_landmarks["right_eye"];
 
     R_chain_leftupper = new THREE.Matrix4().identity();
     R_chain_leftupper.multiply(R_Hips);

@@ -10,6 +10,8 @@ import { updateLandmarks_BlueRobot } from "./modelFunc/blueRobotModel.js";
 import { updateLandmarks_alien } from "./modelFunc/alienModel.js";
 import { updateLandmarks_girl } from "./modelFunc/girlModel.js";
 
+import { updatelandmarks_dummy } from "./modelFunc/dummy.js"
+
 const canvas = document.getElementById("canvas");
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
@@ -57,9 +59,12 @@ function updateLandmarks(landmarks, skeleton, modelName) {
     updateLandmarks_pinkRobot(landmarks, skeleton, camera_world);
   } else if (modelName == "alien") {
     updateLandmarks_alien(landmarks, skeleton, camera_world);
+  } else if (modelName == "dummy") {
+    updatelandmarks_dummy(landmarks, skeleton, camera_world, scene);
   } else {
     updateLandmarksGeneric(landmarks, skeleton, camera_world);
   }
+  // updateLandmarks_Mixamo(landmarks, skeleton, camera_world);
 }
 
 function animate() {

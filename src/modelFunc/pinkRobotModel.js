@@ -55,7 +55,7 @@ export function updateLandmarks_pinkRobot(results, skeleton, camera_world) {
   }
 
   let R_chain_rightupper, R_chain_leftupper;
-  let pose_left_wrist, pose_right_wrist;
+  // let pose_left_wrist, pose_right_wrist;
 
   if (results.poseLandmarks) {
     // pose
@@ -72,8 +72,8 @@ export function updateLandmarks_pinkRobot(results, skeleton, camera_world) {
       pose_landmarks_dict
     );
 
-    pose_left_wrist = pos_3d_landmarks["left_wrist"];
-    pose_right_wrist = pos_3d_landmarks["right_wrist"];
+    // pose_left_wrist = pos_3d_landmarks["left_wrist"];
+    // pose_right_wrist = pos_3d_landmarks["right_wrist"];
     // add landmarks for spine
     const center_hips = new THREE.Vector3()
       .addVectors(pos_3d_landmarks["left_hip"], pos_3d_landmarks["right_hip"])

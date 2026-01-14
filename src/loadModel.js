@@ -45,7 +45,7 @@ export async function loadModelAndGetBones(
             );
             scene.add(skeletonHelper);
           } else {
-            console.warn("No SkinnedMesh found for SkeletonHelper");
+            console.warn("No Skinned Mesh found for SkeletonHelper");
           }
         }
 
